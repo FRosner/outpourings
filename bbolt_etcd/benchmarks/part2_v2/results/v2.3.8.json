@@ -1,13 +1,13 @@
 {
   "version": "v2.3.8",
-  "generated_at_utc": "2026-11-25T20:00:21Z",
+  "generated_at_utc": "2026-11-28T15:19:33Z",
   "environment": {
     "topology": "3x etcd nodes + 1x bench-client on isolated Docker bridge network",
     "container_platform": "linux/amd64",
     "etcd_resources": {
       "cpuset": "1 dedicated core per node (GOMAXPROCS=1)",
       "mem_limit": "512m",
-      "storage": "Docker named volume (Linux ext4)"
+      "storage": "tmpfs (256m per node, isolating consensus/locking from single-host disk contention)"
     },
     "client_resources": {
       "cpuset": "2 dedicated cores (GOMAXPROCS=2)",
@@ -21,7 +21,7 @@
     }
   },
   "experiment1_concurrency_scaling": {
-    "snapshot_count": 1000000,
+    "snapshot_count": 2000000,
     "warmup_seconds": 3,
     "measurement_seconds": 15,
     "runs": [
@@ -31,20 +31,42 @@
         "duration_s": 15,
         "leader_name": "etcd-3",
         "leader_url": "http://etcd-3:4001",
-        "completed_writes": 3975,
+        "completed_writes": 13841,
         "errors": 0,
-        "throughput_wps": 265,
+        "throughput_wps": 922.733,
         "latency_ms": {
-          "min": 2.05,
-          "mean": 3.773,
-          "stdev": 2.837,
-          "p50": 3.517,
-          "p90": 4.662,
-          "p95": 5.277,
-          "p99": 7.061,
-          "max": 101.46
+          "min": 0.422,
+          "mean": 1.083,
+          "stdev": 0.724,
+          "p50": 0.98,
+          "p90": 1.541,
+          "p95": 1.833,
+          "p99": 2.743,
+          "max": 52.244
         },
-        "final_log_bytes": 1827301,
+        "final_log_bytes": 6352042,
+        "snapshots_during_run": 0
+      },
+      {
+        "concurrency": 2,
+        "warmup_s": 3,
+        "duration_s": 15,
+        "leader_name": "etcd-3",
+        "leader_url": "http://etcd-3:4001",
+        "completed_writes": 22170,
+        "errors": 0,
+        "throughput_wps": 1478,
+        "latency_ms": {
+          "min": 0.482,
+          "mean": 1.353,
+          "stdev": 1.061,
+          "p50": 1.184,
+          "p90": 1.964,
+          "p95": 2.357,
+          "p99": 3.524,
+          "max": 75.54
+        },
+        "final_log_bytes": 16514098,
         "snapshots_during_run": 0
       },
       {
@@ -53,20 +75,42 @@
         "duration_s": 15,
         "leader_name": "etcd-3",
         "leader_url": "http://etcd-3:4001",
-        "completed_writes": 6351,
+        "completed_writes": 36947,
         "errors": 0,
-        "throughput_wps": 423.4,
+        "throughput_wps": 2463.133,
         "latency_ms": {
-          "min": 3.766,
-          "mean": 9.446,
-          "stdev": 6.887,
-          "p50": 8.197,
-          "p90": 12.334,
-          "p95": 14.626,
-          "p99": 24.962,
-          "max": 167.616
+          "min": 0.609,
+          "mean": 1.623,
+          "stdev": 1.222,
+          "p50": 1.461,
+          "p90": 2.259,
+          "p95": 2.654,
+          "p99": 3.789,
+          "max": 94.451
         },
-        "final_log_bytes": 2914156,
+        "final_log_bytes": 33172100,
+        "snapshots_during_run": 0
+      },
+      {
+        "concurrency": 8,
+        "warmup_s": 3,
+        "duration_s": 15,
+        "leader_name": "etcd-3",
+        "leader_url": "http://etcd-3:4001",
+        "completed_writes": 53336,
+        "errors": 0,
+        "throughput_wps": 3555.733,
+        "latency_ms": {
+          "min": 0.689,
+          "mean": 2.249,
+          "stdev": 2.482,
+          "p50": 1.969,
+          "p90": 3.043,
+          "p95": 3.623,
+          "p99": 5.757,
+          "max": 143.22
+        },
+        "final_log_bytes": 56607762,
         "snapshots_during_run": 0
       },
       {
@@ -75,20 +119,42 @@
         "duration_s": 15,
         "leader_name": "etcd-3",
         "leader_url": "http://etcd-3:4001",
-        "completed_writes": 25554,
+        "completed_writes": 76565,
         "errors": 0,
-        "throughput_wps": 1703.6,
+        "throughput_wps": 5104.333,
         "latency_ms": {
-          "min": 4.008,
-          "mean": 9.391,
-          "stdev": 3.252,
-          "p50": 8.791,
-          "p90": 12.18,
-          "p95": 13.755,
-          "p99": 16.868,
-          "max": 108.689
+          "min": 0.95,
+          "mean": 3.134,
+          "stdev": 2.122,
+          "p50": 2.897,
+          "p90": 4.124,
+          "p95": 4.803,
+          "p99": 7.147,
+          "max": 87.565
         },
-        "final_log_bytes": 10687892,
+        "final_log_bytes": 89206665,
+        "snapshots_during_run": 0
+      },
+      {
+        "concurrency": 32,
+        "warmup_s": 3,
+        "duration_s": 15,
+        "leader_name": "etcd-3",
+        "leader_url": "http://etcd-3:4001",
+        "completed_writes": 92431,
+        "errors": 0,
+        "throughput_wps": 6162.067,
+        "latency_ms": {
+          "min": 1.256,
+          "mean": 5.192,
+          "stdev": 3.628,
+          "p50": 4.699,
+          "p90": 6.987,
+          "p95": 8.417,
+          "p99": 14.216,
+          "max": 107.339
+        },
+        "final_log_bytes": 127994600,
         "snapshots_during_run": 0
       },
       {
@@ -97,20 +163,42 @@
         "duration_s": 15,
         "leader_name": "etcd-3",
         "leader_url": "http://etcd-3:4001",
-        "completed_writes": 36353,
+        "completed_writes": 107374,
         "errors": 0,
-        "throughput_wps": 2423.533,
+        "throughput_wps": 7158.267,
         "latency_ms": {
-          "min": 3.76,
-          "mean": 26.4,
-          "stdev": 8.24,
-          "p50": 25.664,
-          "p90": 37.191,
-          "p95": 41.485,
-          "p99": 50.509,
-          "max": 64.841
+          "min": 1.223,
+          "mean": 8.94,
+          "stdev": 7.309,
+          "p50": 8.292,
+          "p90": 11.813,
+          "p95": 13.485,
+          "p99": 19.006,
+          "max": 294.876
         },
-        "final_log_bytes": 16159597,
+        "final_log_bytes": 172035912,
+        "snapshots_during_run": 0
+      },
+      {
+        "concurrency": 128,
+        "warmup_s": 3,
+        "duration_s": 15,
+        "leader_name": "etcd-3",
+        "leader_url": "http://etcd-3:4001",
+        "completed_writes": 110261,
+        "errors": 0,
+        "throughput_wps": 7350.733,
+        "latency_ms": {
+          "min": 1.584,
+          "mean": 17.408,
+          "stdev": 11.91,
+          "p50": 16.081,
+          "p90": 23.533,
+          "p95": 26.093,
+          "p99": 37.908,
+          "max": 315.713
+        },
+        "final_log_bytes": 218234218,
         "snapshots_during_run": 0
       },
       {
@@ -119,20 +207,20 @@
         "duration_s": 15,
         "leader_name": "etcd-3",
         "leader_url": "http://etcd-3:4001",
-        "completed_writes": 56219,
+        "completed_writes": 113712,
         "errors": 0,
-        "throughput_wps": 3747.933,
+        "throughput_wps": 7580.8,
         "latency_ms": {
-          "min": 12.178,
-          "mean": 68.342,
-          "stdev": 17.44,
-          "p50": 67.049,
-          "p90": 90.767,
-          "p95": 99.547,
-          "p99": 118.835,
-          "max": 151.593
+          "min": 3.793,
+          "mean": 33.749,
+          "stdev": 17.613,
+          "p50": 32.001,
+          "p90": 43.245,
+          "p95": 49.391,
+          "p99": 67.921,
+          "max": 373.952
         },
-        "final_log_bytes": 23428953,
+        "final_log_bytes": 265687263,
         "snapshots_during_run": 0
       }
     ]
